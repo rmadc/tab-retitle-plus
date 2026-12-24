@@ -24,7 +24,7 @@ A modern Chrome extension inspired by [Tab ReTitle](https://addons.mozilla.org/e
   - Note: rules are saved via Chrome Sync storage, which is shared with normal windows — titles you create in incognito persist after the window closes (see [Privacy Policy](./PRIVACY.md))
 
 - **Modern Tech Stack:**
-  - React 18 for modern UI development
+  - React 19 for modern UI development
   - Manifest V3 (required for Chrome Web Store)
   - TypeScript for type safety
   - Vite for fast builds and optimized bundling
@@ -87,14 +87,14 @@ tab-retitle-plus/
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 22.12+ and npm (compatible with the locked Vite 7 toolchain)
 - Chrome browser
 
 ### Steps
 
 1. **Install dependencies:**
    ```bash
-   npm install
+   npm ci
    ```
 
 2. **Build the extension:**
@@ -123,6 +123,12 @@ tab-retitle-plus/
 ### Available Scripts
 
 ```bash
+# Type checking and generated-asset freshness
+npm run check
+
+# Regenerate PNG icons from the canonical SVG sources
+npm run assets
+
 # Type checking only (no build)
 npm run type-check
 
@@ -145,6 +151,13 @@ npm run dev
 ## Testing
 
 ### Automated Testing
+
+Build the extension and install Chromium before running its Playwright suite:
+
+```bash
+npm run build
+npx playwright install chromium
+```
 
 The extension includes end-to-end tests using Playwright:
 
@@ -403,3 +416,8 @@ Built with:
 ### Default rename mode
 
 Select a mode in the popup and click **Make selected option the default**. Future popups preselect that mode. Choosing another mode or editing a saved rule affects only the current popup unless you explicitly save a new default. The preference uses Chrome Sync settings; existing installations continue to default to One-time.
+
+
+### Build and asset references
+
+The package and manifest currently declare version 3.0.3. `npm run build` runs the `prebuild` icon-generation step, TypeScript checking, and Vite output to `dist/`. See [design/README.md](design/README.md), [public/icons/README.md](public/icons/README.md), and [tests/README.md](tests/README.md) for the canonical SVGs, generated images and browser fixtures. `npm run package` uses a Bash script; on Windows it needs a Bash-capable shell. The `build:prod` script also uses POSIX-style environment assignment; `npm run build` is the portable standard build command.
